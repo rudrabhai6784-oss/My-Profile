@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThyVanguard | Minecraft PvP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080609;--panel:#120c11;--panel2:#190e15;--red:#e34262;--red2:#8f1e38;--muted:#a99ba2;--line:#3a1b28;--white:#f8f2f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#35101d 0%,#110910 42%,var(--bg) 76%);color:var(--white);font-family:Rajdhani,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(120deg,transparent 48%,#b72d4a 49%,transparent 50%);background-size:420px 420px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.wrap{width:min(1120px,calc(100% - 32px));margin:46px auto;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:#c6aab4;font:600 11px Orbitron;letter-spacing:2px}.live{color:#ff7890}.live:before{content:"";display:inline-block;width:7px;height:7px;background:#f15b79;border-radius:50%;margin-right:9px;box-shadow:0 0 12px #f15b79}
+.panel{border:1px solid #6b2b40;border-radius:22px;background:linear-gradient(145deg,rgba(28,13,21,.97),rgba(10,8,12,.98));box-shadow:0 24px 80px #0009,0 0 45px #a21e3a18;overflow:hidden}
+.hero{display:grid;grid-template-columns: minmax(260px,.85fr) 1.5fr;gap:30px;padding:30px}
+.avatar{min-height:440px;border:1px solid #4b2431;border-radius:17px;background:radial-gradient(ellipse at 50% 70%,#6c1930 0%,#25101a 35%,#0d090d 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.avatar:after{content:"";position:absolute;width:230px;height:48px;border:3px solid #ec5575;border-radius:50%;bottom:48px;box-shadow:0 0 18px #e34262, inset 0 0 12px #e34262;transform:perspective(150px) rotateX(58deg)}
+#skin3d{width:100%;height:340px;position:relative;z-index:1;cursor:grab;touch-action:pan-y}#skin3d:active{cursor:grabbing}#skin3d canvas{display:block;width:100%;height:100%}
+.avatar-label{position:absolute;top:17px;left:18px;font:600 10px Orbitron;letter-spacing:1.5px;color:#c7a5b1}
+.avatar-bottom{position:absolute;bottom:16px;font:600 10px Orbitron;letter-spacing:2px;color:#f16a86;z-index:2}
+.profile{padding:12px 5px 0}.eyebrow{font:600 11px Orbitron;letter-spacing:2px;color:#e95b78}.name{font:900 clamp(30px,5vw,54px) Orbitron;line-height:1.12;margin:12px 0 8px;letter-spacing:-2px}.verified{color:#56c5ff;font-size:.48em;vertical-align:middle}.sub{color:var(--muted);font-size:17px;letter-spacing:.5px}.rule{height:1px;background:linear-gradient(90deg,#8b2c47,transparent);margin:25px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:linear-gradient(145deg,#24101a,#100b10);border:1px solid #492032;border-radius:12px;padding:15px}.stat strong{display:block;font:800 clamp(20px,3vw,28px) Orbitron;color:#fff}.stat span{color:#b9a7af;font-size:13px;font-weight:600;letter-spacing:1px}
+.section{margin-top:20px;padding:24px 28px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.section h2{font:700 17px Orbitron;letter-spacing:1px;margin:0}.count{font:600 10px Orbitron;color:#d86b82;letter-spacing:1px}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.tier{padding:17px 14px;border:1px solid #492032;border-radius:12px;background:linear-gradient(145deg,#24101a,#100b10);min-height:112px}.tier .mode{font-size:15px;font-weight:700;color:#d8cbd0}.tier b{display:block;font:800 28px Orbitron;margin:10px 0 2px;color:#fff}.tier small{color:#b38a98;font-size:12px}
+.servers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.server{padding:15px;border:1px solid #3e202b;border-radius:10px;background:#160d13;font-size:16px;font-weight:700}.server:before{content:"✦";color:#e65a78;margin-right:9px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.discord{display:inline-flex;align-items:center;gap:10px;padding:12px 17px;border-radius:10px;border:1px solid #6b2b40;background:#24101a;color:white;text-decoration:none;font-weight:700;cursor:pointer}.discord:hover{background:#351421;border-color:#e45b78}.discord small{color:#c9aab5}.note{font-size:12px;color:#8e7c84;margin-top:16px}
+@media(max-width:760px){.wrap{margin:20px auto}.hero{grid-template-columns:1fr;padding:16px;gap:18px}.avatar{min-height:340px}#skin3d{height:300px}.profile{padding:4px}.tiers{grid-template-columns:repeat(2,1fr)}.servers{grid-template-columns:repeat(2,1fr)}.section{padding:20px 16px}.top{font-size:9px}.stats{gap:7px}.stat{padding:12px 9px}}
+</style>
+
+<style>
+:root{
+  --bg:#050505;--panel:#101010;--panel2:#181818;
+  --red:#f2f2f2;--red2:#a8a8a8;--muted:#a6a6a6;
+  --line:#3a3a3a;--white:#f7f7f7
+}
+body{
+  background:radial-gradient(ellipse at 50% 0%,#292929 0%,#101010 42%,#050505 76%);
+  color:var(--white)
+}
+body:before{
+  background-image:linear-gradient(120deg,transparent 48%,#ffffff 49%,transparent 50%);
+  opacity:.07
+}
+.panel{
+  border-color:#505050;
+  background:linear-gradient(145deg,rgba(25,25,25,.98),rgba(8,8,8,.99));
+  box-shadow:0 24px 80px #000b,0 0 45px #ffffff0a
+}
+.avatar{
+  border-color:#555;
+  background:radial-gradient(ellipse at 50% 70%,#333 0%,#171717 42%,#080808 80%)
+}
+.avatar:after{
+  border-color:#d9d9d9;
+  box-shadow:0 0 18px #ffffff55,inset 0 0 12px #ffffff33
+}
+.skin-image{
+  width:min(100%,340px);
+  height:340px;
+  object-fit:contain;
+  position:relative;
+  z-index:1;
+  image-rendering:pixelated;
+  filter:grayscale(1) contrast(1.08)
+}
+.avatar-label,.top{color:#bdbdbd}
+.live,.eyebrow,.count,.avatar-bottom{color:#f2f2f2}
+.live:before{background:#eee;box-shadow:0 0 12px #fff}
+.name{color:#fff}
+.verified{color:#fff}
+.rule{background:linear-gradient(90deg,#aaa,transparent)}
+.stat,.tier{
+  background:linear-gradient(145deg,#242424,#101010);
+  border-color:#484848
+}
+.stat strong,.tier b{color:#fff}
+.stat span,.tier small{color:#bcbcbc}
+.tier .mode{color:#dedede}
+.server{background:#171717;border-color:#444;color:#eee}
+.server:before{color:#fff}
+.discord{
+  border-color:#666;background:#242424;color:#fff
+}
+.discord:hover{background:#383838;border-color:#eee}
+.discord small{color:#c8c8c8}
+.note{color:#888}
+@media(max-width:760px){.skin-image{height:300px}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>PLAYER ARCHIVE / JAVA EDITION</span><span class="live">PROFILE ONLINE</span></div>
+  <main class="panel hero">
+    <div class="avatar">
+      <div class="avatar-label">SKIN SHOWCASE</div>
+      <img class="skin-image" src="data:image/webp;base64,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" alt="ThyVanguard black and white Minecraft skin">
+      <div class="avatar-bottom">THYVANGUARD</div>
+    </div>
+    <div class="profile">
+      <div class="eyebrow">MINECRAFT PVP PROFILE</div>
+      <h1 class="name">ThyVanguard <span class="verified">✦</span></h1>
+      <div class="sub">Minecraft Java Edition&nbsp; • &nbsp;Competitive PvP</div>
+      <div class="rule"></div>
+      <div class="stats">
+        <div class="stat"><strong>5,000+</strong><span>TOTAL KILLS</span></div>
+        <div class="stat"><strong>08</strong><span>SMP RECORDS</span></div>
+        <div class="stat"><strong>LT3</strong><span>TOP LISTED TIER</span></div>
+      </div>
+      <div class="rule"></div>
+      <div class="footer">
+        <div><div class="eyebrow">PLAYER ID</div><div style="font-size:21px;font-weight:700">ThyVanguard</div></div>
+        <button class="discord" onclick="navigator.clipboard?.writeText('allrounder25').then(()=>{this.querySelector('small').textContent='COPIED!' }).catch(()=>{this.querySelector('small').textContent='allrounder25'})"><span>◈</span><span>Discord: allrounder25<br><small>COPY USERNAME</small></span></button>
+        <a class="discord" href="https://www.instagram.com/brournotpro/" target="_blank" rel="noopener noreferrer"><span>◎</span><span>Instagram: brournotpro<br><small>OPEN PROFILE</small></span></a>
+      </div>
+    </div>
+  </main>
+
+  <section class="panel section">
+    <div class="section-head"><h2>PVPHQ / TIER RANKINGS</h2><span class="count">5 MODES</span></div>
+    <div class="tiers">
+      <div class="tier"><div class="mode">CPvP</div><b>HT4</b><small>High Tier 4</small></div>
+      <div class="tier"><div class="mode">DiaSMP</div><b>LT3</b><small>Low Tier 3</small></div>
+      <div class="tier"><div class="mode">Money SMP</div><b>HT4</b><small>High Tier 4</small></div>
+      <div class="tier"><div class="mode">Spear</div><b>HT4</b><small>High Tier 4</small></div>
+      <div class="tier"><div class="mode">Mace</div><b>HT4</b><small>High Tier 4</small></div>
+    </div>
+  </section>
+
+  <section class="panel section">
+    <div class="section-head"><h2>SMP DOMINATION</h2><span class="count">08 SERVERS</span></div>
+    <div class="servers">
+      <div class="server">Quil SMP</div><div class="server">Mc Fleet</div>
+      <div class="server">Battlepie</div><div class="server">Snoofu SMP</div>
+      <div class="server">NightMare SMP</div><div class="server">LifeSteal SMP</div>
+      <div class="server">Ranked SMP</div><div class="server">Strength SMP</div>
+    </div>
+  </section>
+  <p class="note">THYVANGUARD • MINECRAFT PVP PORTFOLIO — Stats and server list are player-provided.</p>
+</div>
+
+</body>
+</html>
